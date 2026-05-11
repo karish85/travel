@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מקומות בילוי עם ילדים בטביליסי</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: #f5f4f0;
+      color: #1a1a1a;
+      direction: rtl;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #1a1a2e;
+      color: #fff;
+      padding: 2rem 1.5rem 1.5rem;
+      text-align: center;
+    }
+    header h1 {
+      font-size: clamp(22px, 5vw, 32px);
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: -0.5px;
+    }
+    header p {
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    .tip-bar {
+      background: #e8f4fd;
+      border-right: 4px solid #2196f3;
+      padding: 10px 16px;
+      margin: 1.5rem auto;
+      max-width: 960px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      color: #1565c0;
+    }
+
+    main { max-width: 960px; margin: 0 auto; padding: 0 1rem 3rem; }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .filter-btn {
+      font-family: 'Heebo', sans-serif;
+      font-size: 13px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1.5px solid #ccc;
+      background: #fff;
+      color: #555;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: #1a1a2e; color: #1a1a2e; }
+    .filter-btn.active { background: #1a1a2e; color: #fff; border-color: #1a1a2e; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+      background: #fff;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      direction: rtl;
+      min-width: 700px;
+    }
+    thead th {
+      background: #f0efe9;
+      padding: 11px 14px;
+      text-align: right;
+      font-weight: 500;
+      font-size: 12px;
+      color: #666;
+      border-bottom: 1px solid #e0e0e0;
+      white-space: nowrap;
+    }
+    tbody tr { border-bottom: 1px solid #f0f0f0; transition: background 0.1s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #fafaf7; }
+    tbody td { padding: 11px 14px; vertical-align: top; line-height: 1.6; }
+
+    .place-name { font-weight: 500; font-size: 14px; color: #1a1a2e; }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+    .cat-park     { background: #e8f5e9; color: #2e7d32; }
+    .cat-museum   { background: #ede7f6; color: #4527a0; }
+    .cat-water    { background: #e3f2fd; color: #1565c0; }
+    .cat-amusement{ background: #fff3e0; color: #e65100; }
+    .cat-mall     { background: #f3f3f3; color: #444; }
+    .cat-nature   { background: #e0f2f1; color: #00695c; }
+
+    .src-badge {
+      display: inline-block;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+    .src-georgia  { background: #fce4ec; color: #880e4f; }
+    .src-caucasus { background: #fce4ec; color: #6a1b9a; }
+    .src-both     { background: #e8f5e9; color: #1b5e20; }
+    .src-insta    { background: #e3f2fd; color: #0d47a1; }
+    .src-all      { background: #ede7f6; color: #311b92; }
+
+    .trip-tag {
+      display: inline-block;
+      font-size: 10px;
+      background: #e3f2fd;
+      color: #0d47a1;
+      border-radius: 6px;
+      padding: 1px 6px;
+      margin-left: 4px;
+      font-weight: 500;
+    }
+
+    .muted { font-size: 12px; color: #777; }
+
+    .legend {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 11px;
+      color: #888;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #aaa;
+      padding: 1.5rem;
+      border-top: 1px solid #e0e0e0;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 1.5rem 1rem 1rem; }
+      .filters { gap: 6px; }
+      .filter-btn { font-size: 12px; padding: 5px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>מקומות בילוי עם ילדים בטביליסי 🇬🇪</h1>
+  <p>18 מקומות מומלצים | מבוסס על georgia-tours.eu · caucasusquest.com · אינסטגרם</p>
+</header>
+
+<main>
+  <div class="tip-bar">
+    💡 טיפ: אם באים עם עגלה — מומלץ לישון באזור השטוח של העיר (כמו Vake). העיר העתיקה מלאה מדרגות ומדרכות לא נגישות.
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" data-cat="all">הכל</button>
+    <button class="filter-btn" data-cat="park">פארקים</button>
+    <button class="filter-btn" data-cat="museum">מוזיאונים</button>
+    <button class="filter-btn" data-cat="water">מים</button>
+    <button class="filter-btn" data-cat="amusement">שעשועים</button>
+    <button class="filter-btn" data-cat="nature">טבע</button>
+    <button class="filter-btn" data-cat="mall">מסחרי</button>
+  </div>
+
+  <div class="table-wrap">
+    <table id="main-table">
+      <thead>
+        <tr>
+          <th style="width:190px">מקום</th>
+          <th style="width:90px">גיל מומלץ</th>
+          <th style="width:120px">שעות פתיחה</th>
+          <th style="width:150px">עלות (GEL)</th>
+          <th style="width:120px">מרחק ממרכז</th>
+          <th style="width:120px">מקור</th>
+        </tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </div>
+
+  <div class="legend">
+    <span>מקורות:</span>
+    <span class="src-badge src-georgia">georgia-tours.eu</span>
+    <span class="src-badge src-caucasus">caucasusquest.com</span>
+    <span class="src-badge src-insta">אינסטגרם</span>
+    <span class="src-badge src-both">שני אתרים</span>
+    <span class="src-badge src-all">3 מקורות</span>
+    <span style="margin-right:auto">* 1 USD ≈ 2.7 GEL</span>
+  </div>
+</main>
+
+<footer>
+  נבנה על בסיס georgia-tours.eu · caucasusquest.com · אינסטגרם
+</footer>
+
+<script>
+const places = [
+  { name: "עיר עתיקה + מגדל השעון", cat: "park", catLabel: "עיר עתיקה", age: "כל הגילאים", hours: "פתוח תמיד", cost: "חינם", distance: "לב העיר העתיקה", src: "insta", srcLabel: "אינסטגרם", trip: "טיול 1" },
+  { name: "גשר השלום + פארק ריקה", cat: "park", catLabel: "פארק", age: "כל הגילאים", hours: "פתוח תמיד", cost: "חינם", distance: "לב העיר", src: "all", srcLabel: "3 מקורות", trip: "טיול 1" },
+  { name: "רכבל לאמא גיאורגיה + נריקלה", cat: "nature", catLabel: "תצפית", age: "3+ (ללא עגלה)", hours: "~10:00–21:00", cost: "~4–5 ₾ כיוון", distance: "מריקה פארק", src: "insta", srcLabel: "אינסטגרם", trip: "טיול 1" },
+  { name: "גן בוטני לאומי + מפל", cat: "nature", catLabel: "טבע", age: "5+ (הרבה הליכה)", hours: "יומי (לפי עונה)", cost: "מבוגר 4 ₾ | משפחה 6 ₾ | קטנים חינם", distance: "מאחורי נריקלה", src: "both", srcLabel: "שני אתרים", trip: "טיול 1" },
+  { name: "פוניקולר + פארק מצמינדה", cat: "amusement", catLabel: "שעשועים", age: "כל הגילאים", hours: "פוניקולר 09:00–24:00 | פארק 12:00–22:00", cost: "פוניקולר 8 ₾/כיוון | נסיעות 1–5 ₾ | כניסה חינם", distance: "~5 דק' מ-Rustaveli", src: "all", srcLabel: "3 מקורות", trip: "טיול 2" },
+  { name: "פארק ווקה (Vake Park)", cat: "park", catLabel: "פארק", age: "כל הגילאים", hours: "פתוח תמיד", cost: "חינם", distance: "~20 דק' ממרכז", src: "all", srcLabel: "3 מקורות", trip: "טיול 3" },
+  { name: "Experimentorium – מוזיאון המדע", cat: "museum", catLabel: "מוזיאון", age: "4+ (מומלץ 5+)", hours: "יומי 10:00–20:00", cost: "מבוגר 14 ₾ | ילד 10–12 ₾ | מתחת ל-4 חינם | משפחה 39 ₾", distance: "~15 דק' מ-Freedom Sq.", src: "georgia", srcLabel: "georgia-tours.eu", trip: "" },
+  { name: "מוזיאון האשליות + Holloseum", cat: "museum", catLabel: "מוזיאון", age: "כל הגילאים (5+ לבד)", hours: "ב'–ו' 16:00–22:00 | ש'–א' 13:00–22:00 | סגור בשני", cost: "מבוגר ~19.5–31.5 ₾ | ילד ~12.5–23.5 ₾ | מתחת ל-5 חינם", distance: "לב העיר העתיקה", src: "both", srcLabel: "שני אתרים", trip: "" },
+  { name: "Gino Paradise – פארק מים", cat: "water", catLabel: "מים", age: "כל הגילאים (מתחת ל-5 חינם)", hours: "פנימי כל השנה | חיצוני קיץ בלבד", cost: "~40–50 ₾ מבוגר | מתחת ל-5 חינם", distance: "20–25 דק' (Tbilisi Sea)", src: "both", srcLabel: "שני אתרים", trip: "" },
+  { name: "גן חיות טביליסי", cat: "nature", catLabel: "חיות", age: "כל הגילאים", hours: "יומי (בדוק לוקציה עדכנית)", cost: "מבוגר 3 ₾ | מתחת ל-5 חינם | טראריום +2 ₾", distance: "~10 דק' ממרכז", src: "both", srcLabel: "שני אתרים", trip: "" },
+  { name: "פארק מזיורי", cat: "park", catLabel: "פארק", age: "2–12", hours: "פתוח תמיד", cost: "חינם", distance: "~15 דק' ממרכז", src: "both", srcLabel: "שני אתרים", trip: "" },
+  { name: "אגם צב (Turtle Lake)", cat: "nature", catLabel: "טבע", age: "כל הגילאים", hours: "פתוח תמיד", cost: "חינם | כבלים מ-Vake Park", distance: "~25 דק' ממרכז", src: "both", srcLabel: "שני אתרים", trip: "" },
+  { name: "אגם ליסי (Lisi Lake)", cat: "park", catLabel: "פארק", age: "5+ (אקטיבי)", hours: "פתוח תמיד", cost: "חינם | קרטים/טרמפולינות בתוספת", distance: "~25 דק' ממרכז", src: "both", srcLabel: "שני אתרים", trip: "" },
+  { name: "אגם טביליסי (Tbilisi Sea)", cat: "nature", catLabel: "טבע", age: "כל הגילאים", hours: "פתוח תמיד", cost: "חינם (כיסאות/גלשנים בשכירות)", distance: "20–25 דק' ממרכז", src: "caucasus", srcLabel: "caucasusquest.com", trip: "" },
+  { name: "גלריה מול + בולינג + קולנוע", cat: "mall", catLabel: "מסחרי", age: "כל הגילאים", hours: "~10:00–22:00", cost: "בולינג/קולנוע לפי ספק | כניסה חינם", distance: "מרכז – Freedom Square", src: "caucasus", srcLabel: "caucasusquest.com", trip: "" },
+  { name: "פארק מושטאידי + רכבת ילדים", cat: "amusement", catLabel: "שעשועים", age: "2–10", hours: "לפי עונה", cost: "כניסה חינם | נסיעות בתשלום", distance: "~5 דק' ממרכז", src: "georgia", srcLabel: "georgia-tours.eu", trip: "" },
+  { name: "TbiliKids / Focus Mokus / Boom Boom", cat: "amusement", catLabel: "שעשועים מקורה", age: "1–10", hours: "יומי (שעות משתנות)", cost: "~10–15 ₾ לשעה", distance: "מיקומים שונים", src: "georgia", srcLabel: "georgia-tours.eu", trip: "" },
+  { name: "שיעור בישול – חינקלי וחצ'אפורי", cat: "amusement", catLabel: "פעילות", age: "4+", hours: "לפי הזמנה", cost: "משתנה לפי ספק", distance: "מרכז העיר", src: "georgia", srcLabel: "georgia-tours.eu", trip: "" }
+];
+
+const catColors = { park:'cat-park', museum:'cat-museum', water:'cat-water', amusement:'cat-amusement', mall:'cat-mall', nature:'cat-nature' };
+const srcColors = { georgia:'src-georgia', caucasus:'src-caucasus', both:'src-both', insta:'src-insta', all:'src-all' };
+
+function render(cat) {
+  const tbody = document.getElementById('table-body');
+  tbody.innerHTML = '';
+  places.forEach(p => {
+    if (cat !== 'all' && p.cat !== cat) return;
+    const tripTag = p.trip ? `<span class="trip-tag">${p.trip}</span>` : '';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>
+        <div class="place-name">${p.name}</div>
+        <span class="badge ${catColors[p.cat]}">${p.catLabel}</span>
+      </td>
+      <td class="muted">${p.age}</td>
+      <td class="muted">${p.hours}</td>
+      <td style="font-size:12px">${p.cost}</td>
+      <td class="muted">${p.distance}</td>
+      <td>${tripTag}<span class="src-badge ${srcColors[p.src]}">${p.srcLabel}</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render(btn.dataset.cat);
+  });
+});
+
+render('all');
+</script>
+</body>
+</html>
